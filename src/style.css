@@ -1,0 +1,242 @@
+:root {
+    --cor-primaria: #000;
+    --cor-secundaria: #FFF;
+    --cor-terciaria: #38bdf8;
+    --cor-background: #1A1B21;
+    --cor-text: #595c70;
+    --cor-border: #2a2c3b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    background-color: var(--cor-primaria);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    width: 100vw;
+    color: var(--cor-secundaria);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* PAINEL */
+
+#painel-container {
+    width: 100%;
+    background-color: var(--cor-background);
+    border-bottom: 2px solid var(--cor-border);
+
+    display: flex;
+    justify-content: center;
+}
+
+#painel-sessao {
+    background-color: var(--cor-background);
+    width: 100%;
+    max-width: 500px;
+    padding: 0px 20px;
+}
+#painel-title {
+    font-size: 25px;
+    padding: 30px 0px;
+    text-align: center;
+}
+#painel-p-geral {
+    color: var(--cor-text);
+}
+#painel-output-total {
+    color: var(--cor-terciaria);
+    font-size: 30px;
+    font-weight: 600;
+}
+#painel-list-container {
+    padding: 30px 0px;
+}
+#painel-list-title {
+    color: var(--cor-text);
+}
+#painel-list {
+    list-style: none;
+    padding:6px 0px;
+}
+.painel-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.painel-list-item output {
+    color: var(--cor-text);
+}
+
+/* SESSOES DESPESAS */
+
+#sessoes-despesas {
+    padding: 20px 20px;
+    width: 100%;    
+    max-width: 500px;
+}
+
+/* ADD DESPESAS */
+
+#add-despesa-sessao {
+    background-color: var(--cor-background);
+    margin: 20px 0px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid var(--cor-border);
+    width: 100%;
+}
+#add-despesa-title {
+    padding-bottom: 28px;
+}
+.add-despesa-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+.add-despesa-item input,
+.add-despesa-item select{
+    background-color: var(--cor-primaria);
+    border: 2px solid var(--cor-border);
+    border-radius: 5px;
+    outline: none;
+    color: var(--cor-secundaria);
+    padding: 8px;
+    margin-top: 5px;
+}
+.add-despesa-item select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg fill='%23fff' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+.add-despesa-item input:focus {
+    border: 2px solid var(--cor-terciaria);
+}
+#add-form button {
+    background-color: var(--cor-terciaria);
+    padding: 14px 0px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    color: var(--cor-secundaria);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* DESPESAS */
+
+#despesas-sessao {
+    width: 100%;
+}
+#despesas-list {
+    margin-top: 20px;
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+#message-despesas {
+    background-color: var(--cor-background);
+    padding: 20px;
+    border: 2px solid var(--cor-border);
+    border-radius: 5px;
+    text-align: center;
+    color: var(--cor-text);
+}
+
+/* DESPESAS LIST */
+
+.despesas-item {
+    background-color: var(--cor-background);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid var(--cor-border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.despesas-container-output {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.despesas-item-title {
+    font-weight: 600;
+}
+.despesas-item-valor {
+
+}
+.despesas-item-categoria {
+    background-color: var(--cor-terciaria);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-weight: 600;
+}
+
+/* MEDIA QYERY */
+
+@media (width > 1280px) {
+    main {
+        flex-direction: row;
+        justify-content: center;
+        align-items: start;
+        gap: 20px;
+    }
+    
+    /* PAINEL */
+
+    #painel-container {
+        border: none;
+        max-width: 400px;
+    }
+    #painel-sessao {
+        height: 100vh;
+        border: 2px solid var(--cor-border);
+        max-width: 400px;
+    }
+
+    /* SESSOES DESPESAS */
+
+    #sessoes-despesas {
+        max-width: 800px;
+        padding: 0px;
+    }
+
+    /* ADD DESPESAS */
+
+    #add-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .add-despesa-item {
+        width: 48%;
+        margin: 0px;
+    }
+    .add-despesa-item input,
+    .add-despesa-item select {
+        padding: 15px;
+    }
+    #add-form button {
+        margin-top: 10px;
+    }
+
+
+}
+
+

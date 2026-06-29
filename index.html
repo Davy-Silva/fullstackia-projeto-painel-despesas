@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="src/style.css">
+    <script type="module" src="/src/main.ts" defer></script>
+    <title>Painel de Despesas</title>
+</head>
+
+<body>
+    <main>
+        <div id="painel-container">
+            <section id="painel-sessao" aria-labelledby="painel-title">
+                <h1 id="painel-title">Painel de Despesas</h1>
+                <p id="painel-p-geral">TOTAL GERAL</p>
+                <output id="painel-output-total" aria-live="polite">R$ 0,00</output>
+            
+                <div id="painel-list-container">
+                    <p id="painel-list-title">POR CATEGORIA</p>
+                    <ul id="painel-list">
+                        <li class="painel-list-item"><p>Alimento</p> <output id="painel-output-alimento">R$ 0,00</output></li>
+                        <li class="painel-list-item"><p>Transporte</p> <output id="painel-output-transporte">R$ 0,00</output></li>
+                        <li class="painel-list-item"><p>Lazer</p> <output id="painel-output-lazer">R$ 0,00</output></li>
+                        <li class="painel-list-item"><p>Saúde</p> <output id="painel-output-saude">R$ 0,00</output></li>
+                        <li class="painel-list-item"><p>Outros</p> <output id="painel-output-outros">R$ 0,00</output></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <div id="sessoes-despesas">
+            <section id="add-despesa-sessao" aria-labelledby="add-despesa-title">
+                <h2 id="add-despesa-title">Nova despesa</h2>
+                <form id="add-form">
+                    <div class="add-despesa-item">
+                        <label for="input-titulo">Título</label>
+                        <input id="input-titulo" name="input-titulo" required type="text" placeholder="Ex.: Supermercado">
+                    </div>
+                    <div class="add-despesa-item">
+                        <label for="input-valor">Valor</label>
+                        <input id="input-valor" name="input-valor" required type="number" placeholder="0,00" step="0.01" min="0.01">
+                    </div>
+                    <div class="add-despesa-item">
+                        <label for="select-categoria">Categoria</label>
+                        <select name="select-categoria" id="select-categoria" required>
+                            <option value="" disabled selected>Selecione uma categoria</option>
+
+                            <option value="alimento">Alimento</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="saude">Saúde</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                    <button type="submit">Adicionar Despesa</button>
+                </form>
+            </section>
+            <section id="despesas-sessao" aria-labelledby="despesas-title">
+                <h2 id="despesas-title">Despesas</h2>
+            
+                <div id="despesas-list-container">
+                    <p id="message-despesas">Nenhuma despesa registrada.</p>
+                    <ul id="despesas-list">
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>
